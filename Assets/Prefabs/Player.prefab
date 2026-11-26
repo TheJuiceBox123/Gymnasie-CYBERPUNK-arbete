@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1353041227502751939}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.69, y: 0.12, z: 0}
+  m_LocalPosition: {x: 0.76, y: 0.12, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -331,6 +331,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc02b8bdffa0fd488c8bf3f6e667842, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  parryWindow: 1
+  parryExtension: 0.08
+  parryCooldown: 0.5
+  parryEffectPrefab: {fileID: 2025831351022322556, guid: bf04ea5b20dd68c4293ae88ea722367e, type: 3}
+  nextParryTime: 0
   moveSpeed: 15
   rb: {fileID: 7108522008328665291}
   jumpForce: 12
@@ -489,6 +494,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8650818887421797996}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: ParryInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: d98c35a0-5c1d-42bb-9dc0-3f9c0e018ec8
+    m_ActionName: 'Player/Parry[/Keyboard/f]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Player
@@ -507,7 +528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   attackPoint: {fileID: 3990071766990773201}
-  attackRange: 1
+  attackSize: {x: 1.6, y: 2}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8

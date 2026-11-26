@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    public int maxHP = 100;
+    public int maxHP;
     private int currentHP;
 
     private Rigidbody2D rb;
@@ -16,6 +16,8 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount, Vector3 sourcePosition, float knockbackForce)
     {
+        Debug.Log("TakeDamage on " + gameObject.name, this);
+
         currentHP -= amount;
         Debug.Log($"{gameObject.name} took {amount} damage. HP: {currentHP}/{maxHP}");
 

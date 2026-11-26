@@ -3,7 +3,21 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [Header("Parry")]
+    public float parryWindow;
+    public float parryExtension;
+    public float parryCooldown;
+    public GameObject parryEffectPrefab;
 
+    private bool parryActive;
+    private float parryEndTime;
+    private bool parryLanded;
+    [SerializeField] private float nextParryTime;
+
+    // active only while the window is open
+    public bool IsParrying => parryActive && Time.time < parryEndTime;
+    
+    
     public float moveSpeed;
     public Rigidbody2D rb;
     public float jumpForce;
@@ -44,6 +58,14 @@ public class PlayerMovement : MonoBehaviour
         Debug.DrawRay(groundCheckPoint.position, Vector2.down * rayLength, isGrounded ? Color.green : Color.red);
 
         Flip();
+
+        if (parryActive && Time.time >= parryEndTime)
+        {
+            parryActive = false;
+
+            if (!parryLanded)
+                nextParryTime = Time.time + parryCooldown;
+        }
     }
 
     void Flip()
@@ -94,7 +116,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void InteractInput(InputAction.CallbackContext context)
     {
-        Debug.Log($"Interact phase: {context.phase}, timeScale: {Time.timeScale}, nearby: {nearbyInteractable}");
+        
 
         if (Time.timeScale == 0f) return;
         if (!context.performed) return;
@@ -102,4 +124,39 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Calling Interact on " + nearbyInteractable);
         if (nearbyInteractable != null) nearbyInteractable.Interact();
     }
+
+    public void ParryInput(InputAction.CallbackContext context)
+    {
+        
+
+        if (Time.timeScale == 0f) return;
+        if (!context.started) return;
+        if (parryActive) return;
+        if (Time.time < nextParryTime) return;
+
+        parryActive = true;
+        parryLanded = false;
+        parryEndTime = Time.time + parryWindow;
+    }
+
+    
+
+    // called by the projectile when a parry succeds
+    public void OnParrySuccess(Vector2 position)
+    {
+        parryLanded = true;
+        parryEndTime += parryExtension;
+
+        if (parryEffectPrefab != null)
+        {
+            Instantiate(parryEffectPrefab, position, Quaternion.identity);
+        }
+
+        if (HitStop.Instance != null)
+        {
+            HitStop.Instance.Freeze(0.006f);
+        }
+        
+    }
+
 }
