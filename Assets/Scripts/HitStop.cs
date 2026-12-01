@@ -6,7 +6,7 @@ public class HitStop : MonoBehaviour
 
     void Awake() { Instance = this; }
 
-    public void Freeze(float duration, float slowScale = 0.05f)
+    public void Freeze(float duration, float slowScale = 0.1f)
     {
         StopAllCoroutines(); // so overlapping hits dont fight eachother
         StartCoroutine(FreezeRoutine(duration, slowScale));

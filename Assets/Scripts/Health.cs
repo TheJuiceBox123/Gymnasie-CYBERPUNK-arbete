@@ -16,12 +16,18 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount, Vector3 sourcePosition, float knockbackForce)
     {
+        Vector2 direction = ((Vector2)transform.position - (Vector2)sourcePosition).normalized;
+        TakeHit(amount, direction, knockbackForce);
+    }
+
+    public void TakeHit(int amount, Vector2 knockbackDirection, float knockbackForce)
+    {
         Debug.Log("TakeDamage on " + gameObject.name, this);
 
         currentHP -= amount;
         Debug.Log($"{gameObject.name} took {amount} damage. HP: {currentHP}/{maxHP}");
 
-        ApplyKnockback(sourcePosition, knockbackForce);
+        ApplyKnockback(knockbackDirection, knockbackForce);
 
         if (currentHP <= 0)
         {
@@ -29,7 +35,7 @@ public class Health : MonoBehaviour
         }
     }
 
-    void ApplyKnockback (Vector2 sourcePosition, float force)
+    void ApplyKnockback(Vector2 direction, float force)
     {
         if (rb == null)
         {
@@ -37,11 +43,10 @@ public class Health : MonoBehaviour
             return;
         }
 
-        Vector2 knockbackdir =((Vector2)transform.position - sourcePosition).normalized;
         Debug.Log("Applying knockback");
 
         rb.linearVelocity = Vector2.zero;
-        rb.AddForce(knockbackdir * force, ForceMode2D.Impulse);
+        rb.AddForce(direction * force, ForceMode2D.Impulse);
 
         // Disable the player's movement shortly
         PlayerMovement playerMovement = GetComponent<PlayerMovement>();

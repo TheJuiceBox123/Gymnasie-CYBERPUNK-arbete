@@ -1278,6 +1278,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inetractable
   missionBoard: {fileID: 2075968029}
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2075968029}
+        m_TargetAssemblyTypeName: MissionBoard, Assembly-CSharp
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &719396249
 Transform:
   m_ObjectHideFlags: 0
@@ -1505,63 +1520,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 870300209}
   m_CullTransparentMesh: 1
---- !u!1001 &957011716
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6117325327045827160, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_Name
-      value: GroundRangedEnemy (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 46.76068
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 27.58162
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
 --- !u!1 &1060539914
 GameObject:
   m_ObjectHideFlags: 0
@@ -2293,6 +2251,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbfbd63beb5651345b81463cb86cddf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  upgrades:
+  - displayName: Damage
+    baseCost: 100
+    costPerLevel: 75
+    maxLevel: 5
+    bonusPerLevel: 0.15
+  - displayName: Health
+    baseCost: 100
+    costPerLevel: 75
+    maxLevel: 5
+    bonusPerLevel: 0.2
+  - displayName: Cooldown
+    baseCost: 100
+    costPerLevel: 75
+    maxLevel: 5
+    bonusPerLevel: 0.08
   money: 0
 --- !u!1 &1713467456
 GameObject:
@@ -2859,63 +2833,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1805114823}
   m_CullTransparentMesh: 1
---- !u!1001 &2012487711
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6117325327045827160, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_Name
-      value: GroundRangedEnemy (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 51.839134
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 27.64172
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6828007798167358005, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
 --- !u!1 &2018839160
 GameObject:
   m_ObjectHideFlags: 0
@@ -3533,10 +3450,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 293230849313192716, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
+      propertyPath: maxHP
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 1338831260826086723, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 584217013}
+    - target: {fileID: 1338831260826086723, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
+      propertyPath: attackCooldown
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 6117325327045827160, guid: 8a6419aa6bba531439295c43d42e99e7, type: 3}
       propertyPath: m_Name
       value: GroundRangedEnemy
@@ -3603,5 +3528,3 @@ SceneRoots:
   - {fileID: 1583957917}
   - {fileID: 719396249}
   - {fileID: 141090419}
-  - {fileID: 957011716}
-  - {fileID: 2012487711}

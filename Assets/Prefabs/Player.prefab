@@ -528,14 +528,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   attackPoint: {fileID: 3990071766990773201}
-  attackSize: {x: 1.6, y: 2}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 8
-  attackDamage: 10
   attackVisual: {fileID: 2166753778607461533}
   flashDuration: 0.1
-  knockbackForce: 30
+  comboDamage: 07000000080000000f000000i
+  comboKnockback:
+  - 2
+  - 2
+  - 10
+  comboSize:
+  - {x: 1.4, y: 1.4}
+  - {x: 1.4, y: 1.4}
+  - {x: 1.8, y: 1.8}
+  attackInterval: 0.25
+  comboWindow: 1
+  comboEndCooldown: 0.5
 --- !u!114 &921538947843993934
 MonoBehaviour:
   m_ObjectHideFlags: 0
