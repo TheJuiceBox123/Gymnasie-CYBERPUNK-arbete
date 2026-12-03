@@ -47,6 +47,8 @@ public class PlayerCombat : MonoBehaviour
         float facing = Mathf.Sign(transform.localScale.x);
         Vector2 knockbackDir = new Vector2(facing, 0f);
 
+        int damage = Mathf.RoundToInt(comboDamage[step] * (1f + GameManager.Bonus(StatType.Damage)));
+        float cooldownMultiplier = 1f - GameManager.Bonus(StatType.Cooldown);
 
         Collider2D[] hitEnemies = Physics2D.OverlapBoxAll(attackPoint.position, comboSize[step], 0f, enemyLayer);
 
@@ -77,11 +79,11 @@ public class PlayerCombat : MonoBehaviour
         if (comboStep >= comboDamage.Length)
         {
             comboStep = 0; // combo finished
-            nextAttackTime = Time.time + comboEndCooldown; // pause after the finisher
+            nextAttackTime = Time.time + comboEndCooldown * cooldownMultiplier; // pause after the finisher
         }
         else
         {
-            nextAttackTime = Time.time + attackInterval;
+            nextAttackTime = Time.time + attackInterval * cooldownMultiplier;
         }
     }
 

@@ -14,6 +14,12 @@ public class Health : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    public void SetMaxHP(int newMax)
+    {
+        maxHP = newMax;
+        currentHP = maxHP;
+    }
+
     public void TakeDamage(int amount, Vector3 sourcePosition, float knockbackForce)
     {
         Vector2 direction = ((Vector2)transform.position - (Vector2)sourcePosition).normalized;
