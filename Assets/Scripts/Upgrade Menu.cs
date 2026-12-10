@@ -56,7 +56,7 @@ public class UpgradeMenu : MonoBehaviour
             }
             else
             {
-                upgradeLabels[i].text = header + "/nCost: $" + gm.GetCost(stat);
+                upgradeLabels[i].text = header + "/nCost: $" + gm.GetCost(stat);    
                 upgradeButtons[i].interactable = gm.money >= gm.GetCost(stat);
             }
         }
