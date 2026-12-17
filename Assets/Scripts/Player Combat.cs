@@ -49,6 +49,7 @@ public class PlayerCombat : MonoBehaviour
 
         int damage = Mathf.RoundToInt(comboDamage[step] * (1f + GameManager.Bonus(StatType.Damage)));
         float cooldownMultiplier = 1f - GameManager.Bonus(StatType.Cooldown);
+        //Debug.Log($"Damage: base {comboDamage[step]} -> {damage}, cooldown multiplier {cooldownMultiplier}");
 
         Collider2D[] hitEnemies = Physics2D.OverlapBoxAll(attackPoint.position, comboSize[step], 0f, enemyLayer);
 
@@ -59,7 +60,7 @@ public class PlayerCombat : MonoBehaviour
             Health enemyHealth = enemy.GetComponent<Health>();
             if (enemyHealth != null)
             {
-                enemyHealth.TakeHit(comboDamage[step], knockbackDir, comboKnockback[step]);
+                enemyHealth.TakeHit(damage, knockbackDir, comboKnockback[step]);
             }
         }
 

@@ -3396,7 +3396,7 @@ MonoBehaviour:
     baseCost: 100
     costPerLevel: 75
     maxLevel: 5
-    bonusPerLevel: 200.15
+    bonusPerLevel: 0.15
   - displayName: Health
     baseCost: 100
     costPerLevel: 75
@@ -4825,10 +4825,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2299628589077667539, guid: d78ed210e7ca6d24aa6bf0333489e403, type: 3}
-      propertyPath: attackInterval
-      value: 0.05
-      objectReference: {fileID: 0}
     - target: {fileID: 6112690369508260422, guid: d78ed210e7ca6d24aa6bf0333489e403, type: 3}
       propertyPath: m_Name
       value: Player
@@ -4836,28 +4832,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6112690369508260422, guid: d78ed210e7ca6d24aa6bf0333489e403, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8284942467248742293}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d78ed210e7ca6d24aa6bf0333489e403, type: 3}
---- !u!1 &8284942467248742292 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6112690369508260422, guid: d78ed210e7ca6d24aa6bf0333489e403, type: 3}
-  m_PrefabInstance: {fileID: 8284942467248742291}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8284942467248742293
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8284942467248742292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b54f75fe9a92234b8c888893f9ef4c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
 --- !u!1001 &9132979865599460324
 PrefabInstance:
   m_ObjectHideFlags: 0

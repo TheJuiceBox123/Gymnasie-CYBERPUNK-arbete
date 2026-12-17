@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
 
         money -= cost;
         statLevels[(int)stat]++;
+        //Debug.Log($"Bought {stat}: now level {statLevels[(int)stat]}, money left {money}");
         return true;
     }
 
